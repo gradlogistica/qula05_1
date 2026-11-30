@@ -1,0 +1,701 @@
+---
+title: "Logística"
+subtitle: "Fechamento de Transportes e Gestão de Estoques (Ampliada)"
+author: 
+  - <br></br>Renata Oliveira
+output:
+  xaringan::moon_reader:
+    lib_dir: libs
+    css: ["default", "ufcimg-slides-v2.css"]
+    nature:
+      ratio: "16:9"
+      highlightLines: true
+      highlightStyle: solarized-light
+      countIncrementalSlides: false
+      slideNumberFormat: |
+         <div class="progress-bar-container">
+           <div class="progress-bar" style="width: calc(%current% / %total% * 100%);">
+           </div>
+         </div>
+---
+
+layout: true
+  
+<div class="my-footer">
+<span>
+<a href="https://places.education" target="_blank">https://places.education</a>
+</span>
+</div> 
+
+```{r setup, include=FALSE}
+options(htmltools.dir.version = FALSE)
+knitr::opts_chunk$set(
+  echo = FALSE,
+  message = FALSE,
+  warning = FALSE
+)
+```
+
+```{r xaringan-tile-view, echo=FALSE}
+xaringanExtra::use_tile_view()
+```
+
+```{r xaringan-editable, echo=FALSE}
+xaringanExtra::use_editable(expires = 1)
+```
+
+```{r xaringan-panelset, echo=FALSE, message=FALSE, warning=FALSE, results='hide'}
+xaringanExtra::use_panelset()
+xaringanExtra::style_panelset_tabs(panel_tab_font_family = "sans-serif")
+```
+
+```{r xaringanExtra-clipboard, echo=FALSE}
+htmltools::tagList(
+  xaringanExtra::use_clipboard(
+    button_text = "<i class=\"fa fa-clipboard\"></i>",
+    success_text = "<i class=\"fa fa-check\" style=\"color: #90BE6D\"></i>",
+    error_text = "<i class=\"fa fa-times-circle\" style=\"color: #F94144\"></i>"
+  ),
+  rmarkdown::html_dependency_font_awesome()
+)
+```
+
+```{r xaringan-fit-screen, echo=FALSE}
+xaringanExtra::use_fit_screen()
+```
+
+```{r xaringan-scribble, echo=FALSE}
+xaringanExtra::use_scribble()
+```
+
+---
+class: compact
+
+## Roteiro da aula
+
+1. **Fechamento de Transportes:** matriz modal e custos (**EUA × Brasil**)
+2. **Gestão de Estoques — Fundamentos:** conceitos, tipos, decisões e custos de estoque
+3. **Modelos de Reposição (Ampliação):** LEC, revisão contínua × periódica, Ponto de Pedido e Estoque de Segurança
+4. **Controle e Armazenagem (Ampliação):** Curva ABC, inventário, operações e indicadores (giro e cobertura)
+5. **Atividade Prática de Estoques:** dimensionamento completo em sala
+
+---
+class: center, middle, inverse
+
+# 1. Fechamento de Transportes
+### Matriz modal e custos: EUA × Brasil
+
+---
+class: compact
+
+## Comparação de matrizes de transporte de carga
+
+### Países de mesmo porte territorial (CNT / Infra S.A. 2023–2025)
+
+```{r matriz-compara, fig.width=9.5, fig.height=3.5, fig.align='center', dpi=150}
+library(ggplot2)
+
+df_matriz <- data.frame(
+  pais = factor(
+    rep(c("Rússia", "Canadá", "Austrália", "EUA", "China", "Brasil"), each = 3),
+    levels = c("Brasil", "China", "EUA", "Austrália", "Canadá", "Rússia")
+  ),
+  modal = factor(
+    rep(c("Ferroviário", "Rodoviário", "Aquaviário / outros"), times = 6),
+    levels = c("Aquaviário / outros", "Rodoviário", "Ferroviário")
+  ),
+  pct = c(
+    81, 8, 11,
+    46, 43, 11,
+    43, 32, 25,
+    42, 28, 30,
+    37, 50, 13,
+    22, 65, 13
+  )
+)
+
+ggplot(df_matriz, aes(x = pct, y = pais, fill = modal)) +
+  geom_col(width = 0.62) +
+  geom_text(
+    aes(label = paste0(pct, "%")),
+    position = position_stack(vjust = 0.5),
+    color = "white", fontface = "bold", size = 4.2
+  ) +
+  scale_fill_manual(
+    values = c("Ferroviário" = "#4CAF50", "Rodoviário" = "#D84315", "Aquaviário / outros" = "#2979FF"),
+    guide = guide_legend(reverse = TRUE)
+  ) +
+  labs(x = NULL, y = NULL, fill = NULL, caption = "Fontes: CNT, Infra S.A./ONTL e ILOS (consolidação 2023–2025).") +
+  theme_minimal(base_size = 16) +
+  theme(
+    legend.position = "bottom",
+    panel.grid = element_blank(),
+    axis.text.x = element_blank(),
+    axis.text.y = element_text(face = "bold", size = 16),
+    plot.caption = element_text(size = 16),
+    plot.background = element_rect(fill = "transparent", color = NA)
+  )
+```
+
+---
+class: dense, dense-table
+
+## Matriz modal e custos: Brasil × EUA (2023–2025)
+
+| Modal | Brasil (% TKU) | EUA (% TKU) | Custo e escala (2023–2025) |
+|---|---|---|---|
+| **Rodoviário** | **65% – 68,5%** | **26% – 31%** | Custo/TKU elevado; diesel e retorno |
+| **Ferroviário** | **20% – 24%** | **40% – 43%** | Eficiência em longas distâncias |
+| **Aquaviário** | **11% – 12%** | **10% – 15%** | Menor custo/t·km; subutilizado no BR |
+| **Dutoviário / Aéreo** | **< 4%** | **15% – 21%** | Dutovias nos EUA; aéreo alto valor |
+
+---
+class: compact
+
+## Impacto da matriz modal brasileira nos custos
+
+.tip[
+No Brasil, a concentração no **modal rodoviário** (~65%–68,5% do TKU, segundo **CNT / Infra S.A.**) eleva os custos logísticos totais para cerca de **11%–12% do PIB** (**ILOS / CNT**).
+]
+
+- Pressiona o **estoque em trânsito** e o **estoque de segurança** (pela maior variabilidade e custo de frete).
+- Condiciona diretamente o desenho das **redes logísticas** e a localização de centros de distribuição.
+
+---
+class: compact
+
+## Custo de contratação por modo: Brasil × EUA (US<span>$</span> / Mil TKU)
+
+```{r out.extra='style="max-height:390px; width:auto;"', fig.align='center'}
+knitr::include_graphics("img/artigoNovembro2014_Figura05.png")
+```
+
+.small[
+Referência comparativa histórica do custo de contratação por modo (**US<span>$</span> / 1.000 TKU**) e participação na matriz (**% TKU**).
+]
+
+---
+class: center, middle, inverse
+
+# 2. Gestão de Estoques: Fundamentos
+
+---
+
+## Gestão de Estoques: Definição e Tipos
+
+> *“Estoque é a acumulação armazenada de recursos materiais em um sistema de transformação, ou qualquer recurso armazenado.”* — Slack, Chambers e Johnston (2009)
+
+### Principais tipos de estoque
+.pull-left[
+- **Matéria-prima**
+- **Produtos em processamento**
+- **Produtos acabados**
+]
+.pull-right[
+- **Estoque em trânsito**
+- **Materiais de embalagem**
+- **Estoque de componentes**
+]
+
+---
+class: compact
+
+## Decisões e Objetivos na Gestão de Estoques
+
+.pull-left[
+### Decisões fundamentais
+- **Quanto pedir?**
+  - Custos de estoques e LEC
+- **Quando pedir?**
+  - Revisão contínua e periódica
+  - Ponto de pedido
+- **Armazenagem:** estrutura e operação
+]
+
+.pull-right[
+### Objetivos
+- Economia financeira e maior produtividade
+- Agilidade no processo de compras
+- Evitar **ruptura de estoque**
+- Melhor poder de negociação com fornecedores
+]
+
+---
+class: compact
+
+## Custos da Gestão de Estoques *(Ampliação)*
+
+.pull-left[
+### 1. Custo de Manutenção ($H$)
+- Custo de oportunidade do capital imobilizado
+- Armazenagem, seguro e movimentação
+- Obsolescência, avarias e perdas
+
+### 2. Custo de Pedido / Preparação ($C_p$)
+- Processamento administrativo da compra
+- Setup de produção / frete fixo por embarque
+]
+
+.pull-right[
+### 3. Custo de Falta / Ruptura
+- Margem de contribuição perdida (venda não realizada)
+- Multas contratuais e perda de cliente/imagem
+
+.tip[
+O **estoque cíclico médio** equivale a $Q / 2$, gerando custo anual de manutenção igual a $(Q / 2) \cdot H$.
+]
+]
+
+---
+class: center, middle, inverse
+
+# 3. Modelos de Reposição e Segurança
+### LEC, Ponto de Pedido, Revisões e Estoque de Segurança
+
+---
+class: compact
+
+## Lote Econômico de Compras (LEC)
+
+*Trade-off* entre **custos de manutenção de estoque** e **custos de reposição/pedido**.
+
+.pull-left[
+```{r out.extra='style="max-height:380px; width:auto;"', fig.align='center'}
+knitr::include_graphics("img/lec_tradeoff.png")
+```
+]
+
+.pull-right[
+```{r out.extra='style="max-height:380px; width:auto;"', fig.align='center'}
+knitr::include_graphics("img/lec_formula.png")
+```
+]
+
+---
+class: compact
+
+## Exercício guiado — LEC
+
+.question[
+Demanda média semanal de **100 unidades**; custo unitário de compra de **R<span>$</span> 2,00**; custo de manutenção de **25%** sobre o valor do item; custo por pedido de **R<span>$</span> 20,00**. **Determine o LEC.**
+]
+
+--
+
+.tip[
+**Resolução:** $D = 100\text{ un/sem}$; $C_p = 20{,}00$; $H = 0{,}25 \times 2{,}00 = 0{,}50\text{ por un/sem}$.
+
+$$\text{LEC} = \sqrt{\frac{2 \cdot D \cdot C_p}{H}} = \sqrt{\frac{2 \cdot 100 \cdot 20{,}00}{0{,}50}} = \sqrt{8000} \approx 89{,}4 \approx 90\text{ un.}$$
+]
+
+---
+class: compact
+
+## Políticas de Revisão de Estoques *(Ampliação)*
+
+.pull-left[
+### Revisão Contínua $(Q, r)$
+- Monitoramento em tempo real da posição de estoque.
+- Ao atingir o **Ponto de Pedido ($PP$)**:
+
+$$PP = \bar{d} \cdot \overline{LT} + ES$$
+
+- Pede-se sempre o lote fixo $Q$ (ex.: LEC).
+- Ideal para itens críticos (**Classe A**).
+]
+
+.pull-right[
+### Revisão Periódica $(T, S)$
+- Conferência em intervalos fixos $T$ (ex.: semanal).
+- Pede-se quantidade variável para recompor até o **nível máximo $S$**:
+
+$$Q_t = S - \text{Estoque disponível}_t$$
+
+- Facilita consolidação de pedidos de vários SKUs de um mesmo fornecedor.
+]
+
+---
+class: compact
+
+## Ilustração: Ciclo de Estoque na Revisão Contínua $(Q, r)$
+
+```{r ciclo-estoque, fig.width=9.5, fig.height=4.0, fig.align='center', dpi=150}
+library(ggplot2)
+
+df_ciclo <- data.frame(
+  t = c(0, 4, 6, 6, 10, 12, 12, 16, 18),
+  q = c(110, 50, 20, 110, 50, 20, 110, 50, 20)
+)
+
+ggplot(df_ciclo, aes(x = t, y = q)) +
+  geom_ribbon(aes(ymin = 0, ymax = 20), fill = "#E3F0ED", alpha = 0.85) +
+  geom_hline(yintercept = 20, linetype = "dashed", color = "#2F7F79", linewidth = 0.9) +
+  geom_hline(yintercept = 50, linetype = "dotted", color = "#D84315", linewidth = 1.0) +
+  geom_line(color = "#142C46", linewidth = 1.3) +
+  annotate("text", x = 1.6, y = 55, label = "Ponto de Pedido (PP)", color = "#D84315", fontface = "bold", size = 4.5) +
+  annotate("text", x = 14.5, y = 10, label = "Estoque de Segurança (ES)", color = "#142C46", fontface = "bold", size = 4.5) +
+  annotate("segment", x = 4, xend = 6, y = 32, yend = 32, arrow = arrow(ends = "both", length = unit(0.18, "cm")), color = "#D84315", linewidth = 0.9) +
+  annotate("text", x = 5, y = 38, label = "LT", color = "#D84315", fontface = "bold", size = 4.5) +
+  annotate("segment", x = 6.3, xend = 6.3, y = 20, yend = 110, arrow = arrow(ends = "both", length = unit(0.18, "cm")), color = "#142C46", linewidth = 0.9) +
+  annotate("text", x = 7.1, y = 68, label = "Lote Q", color = "#142C46", fontface = "bold", size = 4.5) +
+  scale_y_continuous(limits = c(0, 125)) +
+  labs(x = "Tempo", y = "Nível de Estoque", title = "Dinâmica de Reposição: Ponto de Pedido, Lead Time (LT) e ES") +
+  theme_minimal(base_size = 16) +
+  theme(
+    panel.grid.minor = element_blank(),
+    axis.text = element_blank(),
+    plot.title = element_text(face = "bold", size = 16, color = "#142C46")
+  )
+```
+
+---
+class: compact
+
+## Estoque de Segurança ($ES$)
+
+.pull-left[
+```{r out.extra='style="max-height:290px; width:auto;"', fig.align='center'}
+knitr::include_graphics("img/es_1.png")
+```
+]
+
+.pull-right[
+```{r out.extra='style="max-height:290px; width:auto;"', fig.align='center'}
+knitr::include_graphics("img/es_2.png")
+```
+]
+
+- Absorve a **variabilidade da demanda** ($\sigma_d$) e do ***lead time*** ($\sigma_{LT}$), dimensionado pelo **nível de serviço** ($z$):
+
+$$ES = z \cdot \sqrt{\overline{LT} \cdot \sigma_d^2 + \bar{d}^2 \cdot \sigma_{LT}^2}$$
+
+---
+class: center, middle, inverse
+
+# 4. Controle e Armazenagem
+### Curva ABC, Inventário, Operações e Indicadores
+
+---
+class: compact
+
+## Controle de Estoques: Curva ABC e Inventário *(Ampliação)*
+
+.pull-left[
+### Curva ABC (Princípio de Pareto)
+- **Classe A:** ~20% dos itens, **~80% do valor** de consumo anual → controle rígido e revisão contínua.
+- **Classe B:** ~30% dos itens, **~15% do valor** → controle intermediário.
+- **Classe C:** ~50% dos itens, **~5% do valor** → regras simples e lotes maiores.
+]
+
+.pull-right[
+### Inventário e Acurácia
+- **Inventário periódico:** contagem geral (parada operacional).
+- **Inventário rotativo (*cycle counting*):** contagens frequentes focadas em itens A.
+- **Acurácia:**
+
+$$\text{Acurácia} = \frac{\text{Itens com saldo correto}}{\text{Total de itens inventariados}}$$
+]
+
+---
+class: compact
+
+## Ilustração: Curva ABC (Princípio de Pareto)
+
+```{r curva-abc, fig.width=9.5, fig.height=4.0, fig.align='center', dpi=150}
+library(ggplot2)
+
+df_abc <- data.frame(
+  classe = factor(c("Classe A\n(~20% dos itens)", "Classe B\n(~30% dos itens)", "Classe C\n(~50% dos itens)"),
+                  levels = c("Classe A\n(~20% dos itens)", "Classe B\n(~30% dos itens)", "Classe C\n(~50% dos itens)")),
+  valor = c(80, 15, 5),
+  acum = c(80, 95, 100)
+)
+
+ggplot(df_abc, aes(x = classe)) +
+  geom_col(aes(y = valor, fill = classe), width = 0.52) +
+  geom_line(aes(y = acum, group = 1), color = "#142C46", linewidth = 1.2) +
+  geom_point(aes(y = acum), color = "#142C46", size = 4) +
+  geom_text(aes(y = valor, label = paste0(valor, "% do valor")), vjust = -0.5, fontface = "bold", size = 4.6) +
+  geom_text(aes(y = acum, label = paste0(acum, "% acum.")), vjust = -0.8, hjust = 0.2, color = "#142C46", fontface = "bold", size = 4.2) +
+  scale_fill_manual(values = c("#D84315", "#F2A905", "#8CC0B5")) +
+  scale_y_continuous(limits = c(0, 115), labels = function(x) paste0(x, "%")) +
+  labs(x = NULL, y = "Participação no Valor de Consumo", title = "Priorização Gerencial pela Curva ABC") +
+  theme_minimal(base_size = 16) +
+  theme(
+    legend.position = "none",
+    panel.grid.major.x = element_blank(),
+    plot.title = element_text(face = "bold", size = 16, color = "#142C46")
+  )
+```
+
+---
+class: compact
+
+## Armazenagem: Operações e Indicadores *(Ampliação)*
+
+.pull-left[
+### Fluxo operacional no armazém
+1. **Recebimento e conferência** (física e fiscal)
+2. **Endereçamento e estocagem** (FIFO/FEFO, endereços fixos ou dinâmicos)
+3. **Separação (*Picking*)** (maior parcela de custo/tempo no armazém)
+4. **Embalagem e expedição**
+]
+
+.pull-right[
+### Indicadores de desempenho
+- **Giro de Estoque:**
+
+$$\text{Giro} = \frac{\text{Consumo ou CMV anual}}{\text{Estoque médio}}$$
+
+- **Cobertura de Estoque (dias):**
+
+$$\text{Cobertura} = \frac{\text{Estoque atual}}{\text{Demanda média diária}}$$
+]
+
+---
+class: center, middle, inverse
+
+# 5. Atividade Prática de Estoques
+### Dimensionamento e Controle em Sala
+
+---
+class: compact
+
+## Atividade — Distribuidora Horizonte Ltda.
+
+A **Distribuidora Horizonte** gerencia o componente **SKU-M40** (motor auxiliar) com os seguintes parâmetros operacionais:
+- Demanda anual: $D = 7.200\text{ un/ano}$ (360 dias/ano → $\bar{d} = 20\text{ un/dia}$), com desvio-padrão diário $\sigma_d = 5\text{ un/dia}$.
+- Custo unitário: **R<span>$</span> 80,00/un**; taxa de manutenção anual: $i = 25\%$ ao ano; custo por pedido: $C_p = 180{,}00$.
+- *Lead time* de entrega fixo: $LT = 9\text{ dias}$ ($\sigma_{LT} = 0$).
+- Nível de serviço desejado: **95%** ($z = 1{,}65$).
+
+---
+class: compact
+
+## Atividade — Questões para resolução em grupo
+
+Com base nos dados do **SKU-M40**, calcule e analise:
+
+1. **Lote Econômico de Compras (LEC):** qual o tamanho ótimo de lote ($Q^*$) e quantos pedidos serão feitos por ano?
+2. **Estoque de Segurança ($ES$):** qual a reserva mínima para garantir 95% de nível de serviço?
+3. **Ponto de Pedido ($PP$):** com qual nível de estoque deve-se disparar um novo pedido?
+4. **Indicadores:** considerando estoque médio $\approx \frac{LEC}{2} + ES$, qual é o **Giro de Estoque** anual e a **Cobertura Média** (em dias)?
+5. **Classificação ABC:** se o faturamento anual da empresa com peças é de R<span>$</span> 1.200.000,00, como você classificaria o SKU-M40 e qual política de revisão adotaria?
+
+---
+
+class: center, middle
+
+.larger[
+**DÚVIDAS?**
+]
+
+<style>
+.remark-slide-content .small,
+.remark-slide-content .xsmall,
+.remark-slide-content .tiny,
+.remark-slide-content.dense .small,
+.remark-slide-content.dense-table td,
+.remark-slide-content.dense-table th,
+.remark-slide-content.table-compact td,
+.remark-slide-content.table-compact th {
+  font-size: max(24px, 0.92em);
+}
+.remark-slide-content .my-footer,
+.remark-slide-content .footnote {
+  font-size: max(16px, 0.78em);
+}
+.remark-slide-content img {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  cursor: zoom-in;
+}
+#img-zoom-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(15, 23, 42, 0.92);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+#img-zoom-overlay.active {
+  display: flex;
+}
+#img-zoom-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(20, 44, 70, 0.95);
+  color: #ffffff;
+  padding: 8px 14px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif;
+  font-size: 16px;
+  z-index: 2;
+}
+#img-zoom-toolbar button {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 6px;
+  padding: 4px 11px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  line-height: 1.3;
+}
+#img-zoom-toolbar button:hover {
+  background: #8cc0b5;
+  color: #142c46;
+}
+#img-zoom-close {
+  background: #d84315 !important;
+  border-color: #d84315 !important;
+  margin-left: 6px;
+}
+#img-zoom-close:hover {
+  background: #ff5722 !important;
+  color: #ffffff !important;
+}
+#img-zoom-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 92vw;
+  max-height: 82vh;
+  overflow: auto;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 12px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+}
+#img-zoom-target {
+  display: block;
+  max-width: 88vw;
+  max-height: 78vh;
+  object-fit: contain;
+  transform-origin: center center;
+  transition: transform 0.15s ease;
+}
+</style>
+
+<div id="img-zoom-overlay">
+  <div id="img-zoom-toolbar">
+    <button type="button" id="img-zoom-prev" title="Figura anterior (←)">&#8249;</button>
+    <span id="img-zoom-counter">1 / 1</span>
+    <button type="button" id="img-zoom-next" title="Próxima figura (→)">&#8250;</button>
+    <button type="button" id="img-zoom-out" title="Reduzir (-)">−</button>
+    <button type="button" id="img-zoom-reset" title="Tamanho padrão (0)">100%</button>
+    <button type="button" id="img-zoom-in" title="Ampliar (+)">+</button>
+    <button type="button" id="img-zoom-close" title="Fechar e voltar ao slide (Esc)">✕ Fechar</button>
+  </div>
+  <div id="img-zoom-stage">
+    <img id="img-zoom-target" src="" alt="Visualização ampliada" />
+  </div>
+</div>
+
+<script>
+(function() {
+  var overlay = document.getElementById('img-zoom-overlay');
+  var target = document.getElementById('img-zoom-target');
+  var counter = document.getElementById('img-zoom-counter');
+  var currentIndex = 0;
+  var zoomScale = 1;
+  var allImgs = [];
+
+  if (overlay && overlay.parentNode !== document.body) {
+    document.body.appendChild(overlay);
+  }
+
+  function refreshImgs() {
+    allImgs = Array.prototype.slice.call(document.querySelectorAll('.remark-slide-content img'));
+  }
+
+  function applyScale() {
+    target.style.transform = 'scale(' + zoomScale + ')';
+  }
+
+  function showImage(idx) {
+    refreshImgs();
+    if (!allImgs.length) return;
+    currentIndex = (idx + allImgs.length) % allImgs.length;
+    zoomScale = 1;
+    applyScale();
+    target.src = allImgs[currentIndex].src;
+    counter.textContent = (currentIndex + 1) + ' / ' + allImgs.length;
+    overlay.classList.add('active');
+  }
+
+  function closeZoom() {
+    overlay.classList.remove('active');
+    zoomScale = 1;
+    applyScale();
+  }
+
+  document.addEventListener('click', function(e) {
+    var img = e.target.closest('.remark-slide-content img');
+    if (img) {
+      e.preventDefault();
+      e.stopPropagation();
+      refreshImgs();
+      var idx = allImgs.indexOf(img);
+      showImage(idx >= 0 ? idx : 0);
+    }
+  }, true);
+
+  overlay.addEventListener('click', function(e) {
+    e.stopPropagation();
+    if (e.target === overlay) closeZoom();
+  });
+
+  document.getElementById('img-zoom-toolbar').addEventListener('click', function(e) {
+    e.stopPropagation();
+  });
+
+  document.getElementById('img-zoom-prev').addEventListener('click', function() {
+    showImage(currentIndex - 1);
+  });
+  document.getElementById('img-zoom-next').addEventListener('click', function() {
+    showImage(currentIndex + 1);
+  });
+  document.getElementById('img-zoom-in').addEventListener('click', function() {
+    zoomScale = Math.min(3, +(zoomScale + 0.25).toFixed(2));
+    applyScale();
+  });
+  document.getElementById('img-zoom-out').addEventListener('click', function() {
+    zoomScale = Math.max(0.5, +(zoomScale - 0.25).toFixed(2));
+    applyScale();
+  });
+  document.getElementById('img-zoom-reset').addEventListener('click', function() {
+    zoomScale = 1;
+    applyScale();
+  });
+  document.getElementById('img-zoom-close').addEventListener('click', closeZoom);
+
+  document.addEventListener('keydown', function(e) {
+    if (!overlay.classList.contains('active')) return;
+    e.stopPropagation();
+    if (e.key === 'Escape') closeZoom();
+    else if (e.key === 'ArrowLeft') showImage(currentIndex - 1);
+    else if (e.key === 'ArrowRight') showImage(currentIndex + 1);
+    else if (e.key === '+' || e.key === '=') {
+      zoomScale = Math.min(3, +(zoomScale + 0.25).toFixed(2));
+      applyScale();
+    } else if (e.key === '-') {
+      zoomScale = Math.max(0.5, +(zoomScale - 0.25).toFixed(2));
+      applyScale();
+    } else if (e.key === '0') {
+      zoomScale = 1;
+      applyScale();
+    }
+  }, true);
+})();
+</script>

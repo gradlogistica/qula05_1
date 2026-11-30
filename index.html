@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+  <head>
+    <title>Logística</title>
+    <meta charset="utf-8" />
+    <meta name="author" content=" Renata Oliveira" />
+    <script src="libs/header-attrs/header-attrs.js"></script>
+    <link href="libs/remark-css/default.css" rel="stylesheet" />
+    <link href="libs/tile-view/tile-view.css" rel="stylesheet" />
+    <script src="libs/tile-view/tile-view.js"></script>
+    <script type="application/json" id="xaringanExtra-editable-docid">{"id":"e28c49a42f674023b50b35d1c357a878","expires":1}</script>
+    <script src="libs/himalaya/himalaya.js"></script>
+    <script src="libs/js-cookie/js.cookie.js"></script>
+    <link href="libs/editable/editable.css" rel="stylesheet" />
+    <script src="libs/editable/editable.js"></script>
+    <script src="libs/clipboard/clipboard.min.js"></script>
+    <link href="libs/xaringanExtra-clipboard/xaringanExtra-clipboard.css" rel="stylesheet" />
+    <script src="libs/xaringanExtra-clipboard/xaringanExtra-clipboard.js"></script>
+    <script>window.xaringanExtraClipboard(null, {"button":"<i class=\"fa fa-clipboard\"><\/i>","success":"<i class=\"fa fa-check\" style=\"color: #90BE6D\"><\/i>","error":"<i class=\"fa fa-times-circle\" style=\"color: #F94144\"><\/i>"})</script>
+    <link href="libs/font-awesome/css/all.min.css" rel="stylesheet" />
+    <link href="libs/font-awesome/css/v4-shims.min.css" rel="stylesheet" />
+    <script src="libs/xaringanExtra_fit-screen/fit-screen.js"></script>
+    <script src="libs/fabric/fabric.min.js"></script>
+    <link href="libs/xaringanExtra-scribble/scribble.css" rel="stylesheet" />
+    <script src="libs/xaringanExtra-scribble/scribble.js"></script>
+    <script>document.addEventListener('DOMContentLoaded', function() { window.xeScribble = new Scribble({"pen_color":["#FF0000"],"pen_size":3,"eraser_size":30,"palette":[]}) })</script>
+    <link rel="stylesheet" href="ufcimg-slides-v2.css" type="text/css" />
+  </head>
+  <body>
+    <textarea id="source">
+class: center, middle, inverse, title-slide
+
+.title[
+# Logística
+]
+.subtitle[
+## Fechamento de Transportes e Gestão de Estoques (Ampliada)
+]
+.author[
+### <br></br>Renata Oliveira
+]
+
+---
+
+
+layout: true
+  
+&lt;div class="my-footer"&gt;
+&lt;span&gt;
+&lt;a href="https://places.education" target="_blank"&gt;https://places.education&lt;/a&gt;
+&lt;/span&gt;
+&lt;/div&gt; 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+---
+class: compact
+
+## Roteiro da aula
+
+1. **Fechamento de Transportes:** matriz modal e custos (**EUA × Brasil**)
+2. **Gestão de Estoques — Fundamentos:** conceitos, tipos, decisões e custos de estoque
+3. **Modelos de Reposição (Ampliação):** LEC, revisão contínua × periódica, Ponto de Pedido e Estoque de Segurança
+4. **Controle e Armazenagem (Ampliação):** Curva ABC, inventário, operações e indicadores (giro e cobertura)
+5. **Atividade Prática de Estoques:** dimensionamento completo em sala
+
+---
+class: center, middle, inverse
+
+# 1. Fechamento de Transportes
+### Matriz modal e custos: EUA × Brasil
+
+---
+class: compact
+
+## Comparação de matrizes de transporte de carga
+
+### Países de mesmo porte territorial (CNT / Infra S.A. 2023–2025)
+
+&lt;img src="index_files/figure-html/matriz-compara-1.png" alt="" style="display: block; margin: auto;" /&gt;
+
+---
+class: dense, dense-table
+
+## Matriz modal e custos: Brasil × EUA (2023–2025)
+
+| Modal | Brasil (% TKU) | EUA (% TKU) | Custo e escala (2023–2025) |
+|---|---|---|---|
+| **Rodoviário** | **65% – 68,5%** | **26% – 31%** | Custo/TKU elevado; diesel e retorno |
+| **Ferroviário** | **20% – 24%** | **40% – 43%** | Eficiência em longas distâncias |
+| **Aquaviário** | **11% – 12%** | **10% – 15%** | Menor custo/t·km; subutilizado no BR |
+| **Dutoviário / Aéreo** | **&lt; 4%** | **15% – 21%** | Dutovias nos EUA; aéreo alto valor |
+
+---
+class: compact
+
+## Impacto da matriz modal brasileira nos custos
+
+.tip[
+No Brasil, a concentração no **modal rodoviário** (~65%–68,5% do TKU, segundo **CNT / Infra S.A.**) eleva os custos logísticos totais para cerca de **11%–12% do PIB** (**ILOS / CNT**).
+]
+
+- Pressiona o **estoque em trânsito** e o **estoque de segurança** (pela maior variabilidade e custo de frete).
+- Condiciona diretamente o desenho das **redes logísticas** e a localização de centros de distribuição.
+
+---
+class: compact
+
+## Custo de contratação por modo: Brasil × EUA (US&lt;span&gt;$&lt;/span&gt; / Mil TKU)
+
+&lt;img src="img/artigoNovembro2014_Figura05.png" alt="" width="1145" style="max-height:390px; width:auto;" style="display: block; margin: auto;" /&gt;
+
+.small[
+Referência comparativa histórica do custo de contratação por modo (**US&lt;span&gt;$&lt;/span&gt; / 1.000 TKU**) e participação na matriz (**% TKU**).
+]
+
+---
+class: center, middle, inverse
+
+# 2. Gestão de Estoques: Fundamentos
+
+---
+
+## Gestão de Estoques: Definição e Tipos
+
+&gt; *“Estoque é a acumulação armazenada de recursos materiais em um sistema de transformação, ou qualquer recurso armazenado.”* — Slack, Chambers e Johnston (2009)
+
+### Principais tipos de estoque
+.pull-left[
+- **Matéria-prima**
+- **Produtos em processamento**
+- **Produtos acabados**
+]
+.pull-right[
+- **Estoque em trânsito**
+- **Materiais de embalagem**
+- **Estoque de componentes**
+]
+
+---
+class: compact
+
+## Decisões e Objetivos na Gestão de Estoques
+
+.pull-left[
+### Decisões fundamentais
+- **Quanto pedir?**
+  - Custos de estoques e LEC
+- **Quando pedir?**
+  - Revisão contínua e periódica
+  - Ponto de pedido
+- **Armazenagem:** estrutura e operação
+]
+
+.pull-right[
+### Objetivos
+- Economia financeira e maior produtividade
+- Agilidade no processo de compras
+- Evitar **ruptura de estoque**
+- Melhor poder de negociação com fornecedores
+]
+
+---
+class: compact
+
+## Custos da Gestão de Estoques *(Ampliação)*
+
+.pull-left[
+### 1. Custo de Manutenção (`\(H\)`)
+- Custo de oportunidade do capital imobilizado
+- Armazenagem, seguro e movimentação
+- Obsolescência, avarias e perdas
+
+### 2. Custo de Pedido / Preparação (`\(C_p\)`)
+- Processamento administrativo da compra
+- Setup de produção / frete fixo por embarque
+]
+
+.pull-right[
+### 3. Custo de Falta / Ruptura
+- Margem de contribuição perdida (venda não realizada)
+- Multas contratuais e perda de cliente/imagem
+
+.tip[
+O **estoque cíclico médio** equivale a `\(Q / 2\)`, gerando custo anual de manutenção igual a `\((Q / 2) \cdot H\)`.
+]
+]
+
+---
+class: center, middle, inverse
+
+# 3. Modelos de Reposição e Segurança
+### LEC, Ponto de Pedido, Revisões e Estoque de Segurança
+
+---
+class: compact
+
+## Lote Econômico de Compras (LEC)
+
+*Trade-off* entre **custos de manutenção de estoque** e **custos de reposição/pedido**.
+
+.pull-left[
+&lt;img src="img/lec_tradeoff.png" alt="" width="717" style="max-height:380px; width:auto;" style="display: block; margin: auto;" /&gt;
+]
+
+.pull-right[
+&lt;img src="img/lec_formula.png" alt="" width="728" style="max-height:380px; width:auto;" style="display: block; margin: auto;" /&gt;
+]
+
+---
+class: compact
+
+## Exercício guiado — LEC
+
+.question[
+Demanda média semanal de **100 unidades**; custo unitário de compra de **R&lt;span&gt;$&lt;/span&gt; 2,00**; custo de manutenção de **25%** sobre o valor do item; custo por pedido de **R&lt;span&gt;$&lt;/span&gt; 20,00**. **Determine o LEC.**
+]
+
+--
+
+.tip[
+**Resolução:** `\(D = 100\text{ un/sem}\)`; `\(C_p = 20{,}00\)`; `\(H = 0{,}25 \times 2{,}00 = 0{,}50\text{ por un/sem}\)`.
+
+`$$\text{LEC} = \sqrt{\frac{2 \cdot D \cdot C_p}{H}} = \sqrt{\frac{2 \cdot 100 \cdot 20{,}00}{0{,}50}} = \sqrt{8000} \approx 89{,}4 \approx 90\text{ un.}$$`
+]
+
+---
+class: compact
+
+## Políticas de Revisão de Estoques *(Ampliação)*
+
+.pull-left[
+### Revisão Contínua `\((Q, r)\)`
+- Monitoramento em tempo real da posição de estoque.
+- Ao atingir o **Ponto de Pedido (`\(PP\)`)**:
+
+`$$PP = \bar{d} \cdot \overline{LT} + ES$$`
+
+- Pede-se sempre o lote fixo `\(Q\)` (ex.: LEC).
+- Ideal para itens críticos (**Classe A**).
+]
+
+.pull-right[
+### Revisão Periódica `\((T, S)\)`
+- Conferência em intervalos fixos `\(T\)` (ex.: semanal).
+- Pede-se quantidade variável para recompor até o **nível máximo `\(S\)`**:
+
+`$$Q_t = S - \text{Estoque disponível}_t$$`
+
+- Facilita consolidação de pedidos de vários SKUs de um mesmo fornecedor.
+]
+
+---
+class: compact
+
+## Ilustração: Ciclo de Estoque na Revisão Contínua `\((Q, r)\)`
+
+&lt;img src="index_files/figure-html/ciclo-estoque-1.png" alt="" style="display: block; margin: auto;" /&gt;
+
+---
+class: compact
+
+## Estoque de Segurança (`\(ES\)`)
+
+.pull-left[
+&lt;img src="img/es_1.png" alt="" width="669" style="max-height:290px; width:auto;" style="display: block; margin: auto;" /&gt;
+]
+
+.pull-right[
+&lt;img src="img/es_2.png" alt="" width="608" style="max-height:290px; width:auto;" style="display: block; margin: auto;" /&gt;
+]
+
+- Absorve a **variabilidade da demanda** (`\(\sigma_d\)`) e do ***lead time*** (`\(\sigma_{LT}\)`), dimensionado pelo **nível de serviço** (`\(z\)`):
+
+`$$ES = z \cdot \sqrt{\overline{LT} \cdot \sigma_d^2 + \bar{d}^2 \cdot \sigma_{LT}^2}$$`
+
+---
+class: center, middle, inverse
+
+# 4. Controle e Armazenagem
+### Curva ABC, Inventário, Operações e Indicadores
+
+---
+class: compact
+
+## Controle de Estoques: Curva ABC e Inventário *(Ampliação)*
+
+.pull-left[
+### Curva ABC (Princípio de Pareto)
+- **Classe A:** ~20% dos itens, **~80% do valor** de consumo anual → controle rígido e revisão contínua.
+- **Classe B:** ~30% dos itens, **~15% do valor** → controle intermediário.
+- **Classe C:** ~50% dos itens, **~5% do valor** → regras simples e lotes maiores.
+]
+
+.pull-right[
+### Inventário e Acurácia
+- **Inventário periódico:** contagem geral (parada operacional).
+- **Inventário rotativo (*cycle counting*):** contagens frequentes focadas em itens A.
+- **Acurácia:**
+
+`$$\text{Acurácia} = \frac{\text{Itens com saldo correto}}{\text{Total de itens inventariados}}$$`
+]
+
+---
+class: compact
+
+## Ilustração: Curva ABC (Princípio de Pareto)
+
+&lt;img src="index_files/figure-html/curva-abc-1.png" alt="" style="display: block; margin: auto;" /&gt;
+
+---
+class: compact
+
+## Armazenagem: Operações e Indicadores *(Ampliação)*
+
+.pull-left[
+### Fluxo operacional no armazém
+1. **Recebimento e conferência** (física e fiscal)
+2. **Endereçamento e estocagem** (FIFO/FEFO, endereços fixos ou dinâmicos)
+3. **Separação (*Picking*)** (maior parcela de custo/tempo no armazém)
+4. **Embalagem e expedição**
+]
+
+.pull-right[
+### Indicadores de desempenho
+- **Giro de Estoque:**
+
+`$$\text{Giro} = \frac{\text{Consumo ou CMV anual}}{\text{Estoque médio}}$$`
+
+- **Cobertura de Estoque (dias):**
+
+`$$\text{Cobertura} = \frac{\text{Estoque atual}}{\text{Demanda média diária}}$$`
+]
+
+---
+class: center, middle, inverse
+
+# 5. Atividade Prática de Estoques
+### Dimensionamento e Controle em Sala
+
+---
+class: compact
+
+## Atividade — Distribuidora Horizonte Ltda.
+
+A **Distribuidora Horizonte** gerencia o componente **SKU-M40** (motor auxiliar) com os seguintes parâmetros operacionais:
+- Demanda anual: `\(D = 7.200\text{ un/ano}\)` (360 dias/ano → `\(\bar{d} = 20\text{ un/dia}\)`), com desvio-padrão diário `\(\sigma_d = 5\text{ un/dia}\)`.
+- Custo unitário: **R&lt;span&gt;$&lt;/span&gt; 80,00/un**; taxa de manutenção anual: `\(i = 25\%\)` ao ano; custo por pedido: `\(C_p = 180{,}00\)`.
+- *Lead time* de entrega fixo: `\(LT = 9\text{ dias}\)` (`\(\sigma_{LT} = 0\)`).
+- Nível de serviço desejado: **95%** (`\(z = 1{,}65\)`).
+
+---
+class: compact
+
+## Atividade — Questões para resolução em grupo
+
+Com base nos dados do **SKU-M40**, calcule e analise:
+
+1. **Lote Econômico de Compras (LEC):** qual o tamanho ótimo de lote (`\(Q^*\)`) e quantos pedidos serão feitos por ano?
+2. **Estoque de Segurança (`\(ES\)`):** qual a reserva mínima para garantir 95% de nível de serviço?
+3. **Ponto de Pedido (`\(PP\)`):** com qual nível de estoque deve-se disparar um novo pedido?
+4. **Indicadores:** considerando estoque médio `\(\approx \frac{LEC}{2} + ES\)`, qual é o **Giro de Estoque** anual e a **Cobertura Média** (em dias)?
+5. **Classificação ABC:** se o faturamento anual da empresa com peças é de R&lt;span&gt;$&lt;/span&gt; 1.200.000,00, como você classificaria o SKU-M40 e qual política de revisão adotaria?
+
+---
+
+class: center, middle
+
+.larger[
+**DÚVIDAS?**
+]
+
+&lt;style&gt;
+.remark-slide-content .small,
+.remark-slide-content .xsmall,
+.remark-slide-content .tiny,
+.remark-slide-content.dense .small,
+.remark-slide-content.dense-table td,
+.remark-slide-content.dense-table th,
+.remark-slide-content.table-compact td,
+.remark-slide-content.table-compact th {
+  font-size: max(24px, 0.92em);
+}
+.remark-slide-content .my-footer,
+.remark-slide-content .footnote {
+  font-size: max(16px, 0.78em);
+}
+.remark-slide-content img {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  cursor: zoom-in;
+}
+#img-zoom-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(15, 23, 42, 0.92);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+#img-zoom-overlay.active {
+  display: flex;
+}
+#img-zoom-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(20, 44, 70, 0.95);
+  color: #ffffff;
+  padding: 8px 14px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif;
+  font-size: 16px;
+  z-index: 2;
+}
+#img-zoom-toolbar button {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 6px;
+  padding: 4px 11px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  line-height: 1.3;
+}
+#img-zoom-toolbar button:hover {
+  background: #8cc0b5;
+  color: #142c46;
+}
+#img-zoom-close {
+  background: #d84315 !important;
+  border-color: #d84315 !important;
+  margin-left: 6px;
+}
+#img-zoom-close:hover {
+  background: #ff5722 !important;
+  color: #ffffff !important;
+}
+#img-zoom-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 92vw;
+  max-height: 82vh;
+  overflow: auto;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 12px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+}
+#img-zoom-target {
+  display: block;
+  max-width: 88vw;
+  max-height: 78vh;
+  object-fit: contain;
+  transform-origin: center center;
+  transition: transform 0.15s ease;
+}
+&lt;/style&gt;
+
+&lt;div id="img-zoom-overlay"&gt;
+  &lt;div id="img-zoom-toolbar"&gt;
+    &lt;button type="button" id="img-zoom-prev" title="Figura anterior (←)"&gt;&amp;#8249;&lt;/button&gt;
+    &lt;span id="img-zoom-counter"&gt;1 / 1&lt;/span&gt;
+    &lt;button type="button" id="img-zoom-next" title="Próxima figura (→)"&gt;&amp;#8250;&lt;/button&gt;
+    &lt;button type="button" id="img-zoom-out" title="Reduzir (-)"&gt;−&lt;/button&gt;
+    &lt;button type="button" id="img-zoom-reset" title="Tamanho padrão (0)"&gt;100%&lt;/button&gt;
+    &lt;button type="button" id="img-zoom-in" title="Ampliar (+)"&gt;+&lt;/button&gt;
+    &lt;button type="button" id="img-zoom-close" title="Fechar e voltar ao slide (Esc)"&gt;✕ Fechar&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div id="img-zoom-stage"&gt;
+    &lt;img id="img-zoom-target" src="" alt="Visualização ampliada" /&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+(function() {
+  var overlay = document.getElementById('img-zoom-overlay');
+  var target = document.getElementById('img-zoom-target');
+  var counter = document.getElementById('img-zoom-counter');
+  var currentIndex = 0;
+  var zoomScale = 1;
+  var allImgs = [];
+
+  if (overlay &amp;&amp; overlay.parentNode !== document.body) {
+    document.body.appendChild(overlay);
+  }
+
+  function refreshImgs() {
+    allImgs = Array.prototype.slice.call(document.querySelectorAll('.remark-slide-content img'));
+  }
+
+  function applyScale() {
+    target.style.transform = 'scale(' + zoomScale + ')';
+  }
+
+  function showImage(idx) {
+    refreshImgs();
+    if (!allImgs.length) return;
+    currentIndex = (idx + allImgs.length) % allImgs.length;
+    zoomScale = 1;
+    applyScale();
+    target.src = allImgs[currentIndex].src;
+    counter.textContent = (currentIndex + 1) + ' / ' + allImgs.length;
+    overlay.classList.add('active');
+  }
+
+  function closeZoom() {
+    overlay.classList.remove('active');
+    zoomScale = 1;
+    applyScale();
+  }
+
+  document.addEventListener('click', function(e) {
+    var img = e.target.closest('.remark-slide-content img');
+    if (img) {
+      e.preventDefault();
+      e.stopPropagation();
+      refreshImgs();
+      var idx = allImgs.indexOf(img);
+      showImage(idx &gt;= 0 ? idx : 0);
+    }
+  }, true);
+
+  overlay.addEventListener('click', function(e) {
+    e.stopPropagation();
+    if (e.target === overlay) closeZoom();
+  });
+
+  document.getElementById('img-zoom-toolbar').addEventListener('click', function(e) {
+    e.stopPropagation();
+  });
+
+  document.getElementById('img-zoom-prev').addEventListener('click', function() {
+    showImage(currentIndex - 1);
+  });
+  document.getElementById('img-zoom-next').addEventListener('click', function() {
+    showImage(currentIndex + 1);
+  });
+  document.getElementById('img-zoom-in').addEventListener('click', function() {
+    zoomScale = Math.min(3, +(zoomScale + 0.25).toFixed(2));
+    applyScale();
+  });
+  document.getElementById('img-zoom-out').addEventListener('click', function() {
+    zoomScale = Math.max(0.5, +(zoomScale - 0.25).toFixed(2));
+    applyScale();
+  });
+  document.getElementById('img-zoom-reset').addEventListener('click', function() {
+    zoomScale = 1;
+    applyScale();
+  });
+  document.getElementById('img-zoom-close').addEventListener('click', closeZoom);
+
+  document.addEventListener('keydown', function(e) {
+    if (!overlay.classList.contains('active')) return;
+    e.stopPropagation();
+    if (e.key === 'Escape') closeZoom();
+    else if (e.key === 'ArrowLeft') showImage(currentIndex - 1);
+    else if (e.key === 'ArrowRight') showImage(currentIndex + 1);
+    else if (e.key === '+' || e.key === '=') {
+      zoomScale = Math.min(3, +(zoomScale + 0.25).toFixed(2));
+      applyScale();
+    } else if (e.key === '-') {
+      zoomScale = Math.max(0.5, +(zoomScale - 0.25).toFixed(2));
+      applyScale();
+    } else if (e.key === '0') {
+      zoomScale = 1;
+      applyScale();
+    }
+  }, true);
+})();
+&lt;/script&gt;
+    </textarea>
+<style data-target="print-only">@media screen {.remark-slide-container{display:block;}.remark-slide-scaler{box-shadow:none;}}</style>
+<script src="https://remarkjs.com/downloads/remark-latest.min.js"></script>
+<script>var slideshow = remark.create({
+  "ratio": "16:9",
+  "highlightLines": true,
+  "highlightStyle": "solarized-light",
+  "countIncrementalSlides": false,
+  "slideNumberFormat": "<div class=\"progress-bar-container\">\n  <div class=\"progress-bar\" style=\"width: calc(%current% / %total% * 100%);\">\n  </div>\n</div>"
+});
+if (window.HTMLWidgets) slideshow.on('afterShowSlide', function (slide) {
+  window.dispatchEvent(new Event('resize'));
+});
+(function(d) {
+  var s = d.createElement("style"), r = d.querySelector(".remark-slide-scaler");
+  if (!r) return;
+  s.type = "text/css"; s.innerHTML = "@page {size: " + r.style.width + " " + r.style.height +"; }";
+  d.head.appendChild(s);
+})(document);
+
+(function(d) {
+  var el = d.getElementsByClassName("remark-slides-area");
+  if (!el) return;
+  var slide, slides = slideshow.getSlides(), els = el[0].children;
+  for (var i = 1; i < slides.length; i++) {
+    slide = slides[i];
+    if (slide.properties.continued === "true" || slide.properties.count === "false") {
+      els[i - 1].className += ' has-continuation';
+    }
+  }
+  var s = d.createElement("style");
+  s.type = "text/css"; s.innerHTML = "@media print { .has-continuation { display: none; } }";
+  d.head.appendChild(s);
+})(document);
+// delete the temporary CSS (for displaying all slides initially) when the user
+// starts to view slides
+(function() {
+  var deleted = false;
+  slideshow.on('beforeShowSlide', function(slide) {
+    if (deleted) return;
+    var sheets = document.styleSheets, node;
+    for (var i = 0; i < sheets.length; i++) {
+      node = sheets[i].ownerNode;
+      if (node.dataset["target"] !== "print-only") continue;
+      node.parentNode.removeChild(node);
+    }
+    deleted = true;
+  });
+})();
+// add `data-at-shortcutkeys` attribute to <body> to resolve conflicts with JAWS
+// screen reader (see PR #262)
+(function(d) {
+  let res = {};
+  d.querySelectorAll('.remark-help-content table tr').forEach(tr => {
+    const t = tr.querySelector('td:nth-child(2)').innerText;
+    tr.querySelectorAll('td:first-child .key').forEach(key => {
+      const k = key.innerText;
+      if (/^[a-z]$/.test(k)) res[k] = t;  // must be a single letter (key)
+    });
+  });
+  d.body.setAttribute('data-at-shortcutkeys', JSON.stringify(res));
+})(document);
+(function() {
+  "use strict"
+  // Replace <script> tags in slides area to make them executable
+  var scripts = document.querySelectorAll(
+    '.remark-slides-area .remark-slide-container script'
+  );
+  if (!scripts.length) return;
+  for (var i = 0; i < scripts.length; i++) {
+    var s = document.createElement('script');
+    var code = document.createTextNode(scripts[i].textContent);
+    s.appendChild(code);
+    var scriptAttrs = scripts[i].attributes;
+    for (var j = 0; j < scriptAttrs.length; j++) {
+      s.setAttribute(scriptAttrs[j].name, scriptAttrs[j].value);
+    }
+    scripts[i].parentElement.replaceChild(s, scripts[i]);
+  }
+})();
+(function() {
+  var links = document.getElementsByTagName('a');
+  for (var i = 0; i < links.length; i++) {
+    if (/^(https?:)?\/\//.test(links[i].getAttribute('href'))) {
+      links[i].target = '_blank';
+    }
+  }
+})();
+// adds .remark-code-has-line-highlighted class to <pre> parent elements
+// of code chunks containing highlighted lines with class .remark-code-line-highlighted
+(function(d) {
+  const hlines = d.querySelectorAll('.remark-code-line-highlighted');
+  const preParents = [];
+  const findPreParent = function(line, p = 0) {
+    if (p > 1) return null; // traverse up no further than grandparent
+    const el = line.parentElement;
+    return el.tagName === "PRE" ? el : findPreParent(el, ++p);
+  };
+
+  for (let line of hlines) {
+    let pre = findPreParent(line);
+    if (pre && !preParents.includes(pre)) preParents.push(pre);
+  }
+  preParents.forEach(p => p.classList.add("remark-code-has-line-highlighted"));
+})(document);</script>
+
+<script>
+slideshow._releaseMath = function(el) {
+  var i, text, code, codes = el.getElementsByTagName('code');
+  for (i = 0; i < codes.length;) {
+    code = codes[i];
+    if (code.parentNode.tagName !== 'PRE' && code.childElementCount === 0) {
+      text = code.textContent;
+      if (/^\\\((.|\s)+\\\)$/.test(text) || /^\\\[(.|\s)+\\\]$/.test(text) ||
+          /^\$\$(.|\s)+\$\$$/.test(text) ||
+          /^\\begin\{([^}]+)\}(.|\s)+\\end\{[^}]+\}$/.test(text)) {
+        code.outerHTML = code.innerHTML;  // remove <code></code>
+        continue;
+      }
+    }
+    i++;
+  }
+};
+slideshow._releaseMath(document);
+</script>
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+(function () {
+  var script = document.createElement('script');
+  script.type = 'text/javascript';
+  script.src  = 'https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-MML-AM_CHTML';
+  if (location.protocol !== 'file:' && /^https?:/.test(script.src))
+    script.src  = script.src.replace(/^https?:/, '');
+  document.getElementsByTagName('head')[0].appendChild(script);
+})();
+</script>
+  </body>
+</html>
