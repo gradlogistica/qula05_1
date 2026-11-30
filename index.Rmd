@@ -142,7 +142,7 @@ class: dense, dense-table
 
 ## Matriz modal e custos: Brasil × EUA (2023–2025)
 
-| Modal | Brasil (% TKU) | EUA (% TKU) | Custo e escala (2023–2025) |
+| Modo | Brasil (% TKU) | EUA (% TKU) | Custo e escala (2023–2025) |
 |---|---|---|---|
 | **Rodoviário** | **65% – 68,5%** | **26% – 31%** | Custo/TKU elevado; diesel e retorno |
 | **Ferroviário** | **20% – 24%** | **40% – 43%** | Eficiência em longas distâncias |
@@ -155,7 +155,7 @@ class: compact
 ## Impacto da matriz modal brasileira nos custos
 
 .tip[
-No Brasil, a concentração no **modal rodoviário** (~65%–68,5% do TKU, segundo **CNT / Infra S.A.**) eleva os custos logísticos totais para cerca de **11%–12% do PIB** (**ILOS / CNT**).
+No Brasil, a concentração no **modo rodoviário** (~65%–68,5% do TKU, segundo **CNT / Infra S.A.**) eleva os custos logísticos totais para cerca de **11%–12% do PIB** (**ILOS / CNT**).
 ]
 
 - Pressiona o **estoque em trânsito** e o **estoque de segurança** (pela maior variabilidade e custo de frete).
