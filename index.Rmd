@@ -100,7 +100,7 @@ df_matriz <- data.frame(
     rep(c("Rússia", "Canadá", "Austrália", "EUA", "China", "Brasil"), each = 3),
     levels = c("Brasil", "China", "EUA", "Austrália", "Canadá", "Rússia")
   ),
-  modal = factor(
+  modo = factor(
     rep(c("Ferroviário", "Rodoviário", "Aquaviário / outros"), times = 6),
     levels = c("Aquaviário / outros", "Rodoviário", "Ferroviário")
   ),
@@ -114,7 +114,7 @@ df_matriz <- data.frame(
   )
 )
 
-ggplot(df_matriz, aes(x = pct, y = pais, fill = modal)) +
+ggplot(df_matriz, aes(x = pct, y = pais, fill = modo)) +
   geom_col(width = 0.62) +
   geom_text(
     aes(label = paste0(pct, "%")),

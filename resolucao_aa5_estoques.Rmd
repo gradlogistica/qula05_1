@@ -1,0 +1,123 @@
+---
+title: "Resolução Passo a Passo — Atividade de Gestão de Estoques (AA5)"
+subtitle: "Disciplina: Logística | Estudo de Caso: Distribuidora Horizonte Ltda. (SKU-M40)"
+author: "Profa. Renata Oliveira"
+date: "30/11/2026"
+output:
+  pdf_document:
+    latex_engine: xelatex
+    number_sections: false
+geometry: margin=2cm
+fontsize: 11pt
+header-includes:
+  - \usepackage{booktabs}
+  - \usepackage{amsmath}
+  - \usepackage{xcolor}
+  - \definecolor{ufcprimary}{HTML}{142C46}
+  - \definecolor{ufcsec}{HTML}{2F7F79}
+---
+
+## Dados do Problema
+
+A **Distribuidora Horizonte Ltda.** gerencia o componente **SKU-M40** (motor auxiliar industrial) com os seguintes parâmetros operacionais:
+
+- **Demanda anual ($D$):** $7.200\text{ unidades/ano}$ (ano comercial de $360\text{ dias} \Rightarrow \bar{d} = \frac{7.200}{360} = 20\text{ un/dia}$)
+- **Desvio-padrão diário da demanda ($\sigma_d$):** $5\text{ un/dia}$
+- **Custo unitário de aquisição ($C$):** $\text{R\$ } 80,00/\text{un}$
+- **Taxa anual de manutenção ($i$):** $25\%\text{ ao ano}$ ($0{,}25$)
+- **Custo de processamento por pedido ($C_p$):** $\text{R\$ } 180,00/\text{pedido}$
+- ***Lead time* de reposição ($LT$):** fixo em $9\text{ dias}$ ($\sigma_{LT} = 0$)
+- **Nível de serviço desejado:** $95\%$ ($z = 1{,}65$)
+- **Consumo anual total de peças da distribuidora:** $\text{R\$ } 1.200.000,00$
+
+---
+
+## 1. Lote Econômico de Compras (LEC)
+
+**Passo 1.1 — Calcular o custo anual de manutenção por unidade ($H$):**
+$$H = i \cdot C = 0{,}25 \times 80{,}00 = \text{R\$ } 20,00/\text{un}\cdot\text{ano}$$
+
+**Passo 1.2 — Calcular o Lote Econômico de Compras ($Q^*$):**
+$$Q^* = \sqrt{\frac{2 \cdot D \cdot C_p}{H}} = \sqrt{\frac{2 \times 7.200 \times 180}{20}} = \sqrt{\frac{2.592.000}{20}} = \sqrt{129.600} = \mathbf{360\text{ unidades}}$$
+
+**Passo 1.3 — Calcular o número esperado de pedidos por ano ($N$):**
+$$N = \frac{D}{Q^*} = \frac{7.200}{360} = \mathbf{20\text{ pedidos/ano}}$$
+*(Equivale a 1 pedido a cada $\frac{360}{20} = 18\text{ dias}$.)*
+
+**Passo 1.4 — Calcular o custo total anual (pedido + manutenção do estoque cíclico) no ponto ótimo:**
+$$\text{Custo de Pedido} = N \cdot C_p = 20 \times 180{,}00 = \text{R\$ } 3.600,00/\text{ano}$$
+$$\text{Custo de Manutenção} = \frac{Q^*}{2} \cdot H = \frac{360}{2} \times 20{,}00 = 180 \times 20{,}00 = \text{R\$ } 3.600,00/\text{ano}$$
+$$\text{Custo Total Ótimo} = 3.600{,}00 + 3.600{,}00 = \mathbf{\text{R\$ } 7.200,00/\text{ano}}$$
+
+*(Observação: no Lote Econômico de Compras, o custo anual de pedidos iguala-se exatamente ao custo anual de manutenção cíclica.)*
+
+---
+
+## 2. Estoque de Segurança ($ES$)
+
+Como o *lead time* é fixo ($\sigma_{LT} = 0$), utiliza-se a expressão simplificada:
+$$ES = z \cdot \sigma_d \cdot \sqrt{LT}$$
+
+Substituindo os valores:
+$$ES = 1{,}65 \times 5 \times \sqrt{9} = 1{,}65 \times 5 \times 3 = \mathbf{24{,}75\text{ unidades}} \approx \mathbf{25\text{ unidades}}$$
+
+*(Por critério conservador para itens inteiros, adota-se **25 unidades**).*
+
+**Papel gerencial:** o Estoque de Segurança atua como uma reserva protetora (*buffer*) contra flutuações aleatórias da demanda durante os 9 dias de *lead time*, reduzindo o risco de ruptura e assegurando o atendimento de 95% dos ciclos de reposição sem falta.
+
+---
+
+## 3. Ponto de Pedido ($PP$)
+
+Na política de revisão contínua $(Q, r)$, o pedido é disparado quando a posição de estoque atinge a demanda esperada no *lead time* somada ao estoque de segurança:
+
+$$\bar{d} \cdot LT = 20 \times 9 = 180\text{ unidades}$$
+$$PP = \bar{d} \cdot LT + ES = 180 + 25 = \mathbf{205\text{ unidades}}$$
+*(Sem arredondamento prévio de $ES$: $204{,}75\text{ unidades}$.)*
+
+**Interpretação:** sempre que o saldo disponível atingir **205 unidades**, deve-se emitir um novo pedido de compra de **360 unidades** ($Q^*$).
+
+---
+
+## 4. Indicadores de Desempenho (Giro e Cobertura)
+
+**Passo 4.1 — Calcular o estoque médio ($\overline{E}$):**
+$$\overline{E} \approx \frac{Q^*}{2} + ES = \frac{360}{2} + 25 = 180 + 25 = \mathbf{205\text{ unidades}}$$
+
+**Passo 4.2 — Calcular o Giro de Estoque anual:**
+$$\text{Giro} = \frac{D}{\overline{E}} = \frac{7.200}{205} \approx \mathbf{35{,}12\text{ vezes/ano}}$$
+*(Usando $\overline{E} = 204{,}75$: $\text{Giro} \approx 35{,}16\text{ vezes/ano}$.)*
+
+**Passo 4.3 — Calcular a Cobertura Média (em dias):**
+$$\text{Cobertura} = \frac{\overline{E}}{\bar{d}} = \frac{205}{20} = \mathbf{10{,}25\text{ dias}} \quad \left(\text{ou } \frac{360}{35{,}12} \approx 10{,}25\text{ dias}\right)$$
+
+---
+
+## 5. Classificação ABC e Política de Controle
+
+**Passo 5.1 — Calcular o valor anual de consumo do SKU-M40:**
+$$V_{\text{M40}} = D \cdot C = 7.200 \times 80{,}00 = \mathbf{\text{R\$ } 576.000,00/\text{ano}}$$
+
+**Passo 5.2 — Calcular a participação percentual no valor total anual:**
+$$\text{Participação} = \frac{576.000{,}00}{1.200.000{,}00} \times 100\% = \mathbf{48{,}0\%}$$
+
+**Classificação ABC:** **Classe A** — um único SKU concentra **48%** de todo o valor anual de consumo de peças da distribuidora.
+
+**Política recomendada:** por ser um item **Classe A** de altíssimo impacto financeiro, recomenda-se **Revisão Contínua $(Q, r)$** com monitoramento em tempo real (ERP/WMS) no ponto de pedido ($205\text{ un.}$) e **Inventário Rotativo (*cycle counting*)** frequente, garantindo máxima acurácia de saldo e prevenindo tanto rupturas quanto imobilização excessiva de capital.
+
+---
+
+## Quadro-Resumo dos Resultados
+
+| Indicador / Parâmetro | Fórmula / Referência | Resultado |
+|---|---|---|
+| Custo de manutenção ($H$) | $i \cdot C$ | $\text{R\$ } 20{,}00/\text{un}\cdot\text{ano}$ |
+| Lote Econômico ($Q^*$) | $\sqrt{2 D C_p / H}$ | $360\text{ unidades}$ |
+| Pedidos por ano ($N$) | $D / Q^*$ | $20\text{ pedidos/ano}$ |
+| Custo total ótimo (pedido + manutenção) | $N \cdot C_p + (Q^*/2) \cdot H$ | $\text{R\$ } 7.200{,}00/\text{ano}$ |
+| Estoque de Segurança ($ES$) | $z \cdot \sigma_d \cdot \sqrt{LT}$ | $24{,}75 \approx 25\text{ unidades}$ |
+| Ponto de Pedido ($PP$) | $\bar{d} \cdot LT + ES$ | $205\text{ unidades}$ |
+| Estoque Médio ($\overline{E}$) | $Q^*/2 + ES$ | $205\text{ unidades}$ |
+| Giro de Estoque | $D / \overline{E}$ | $35{,}12\text{ vezes/ano}$ |
+| Cobertura Média | $\overline{E} / \bar{d}$ | $10{,}25\text{ dias}$ |
+| Participação e Classe ABC | $(D \cdot C) / 1.200.000$ | $48{,}0\%$ (**Classe A**) |
