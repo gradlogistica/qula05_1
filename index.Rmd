@@ -226,7 +226,7 @@ class: compact
 ## Custos da Gestão de Estoques *(Ampliação)*
 
 .pull-left[
-### 1. Custo de Manutenção ($H$)
+### 1. Custo de Manutenção ($C_m$)
 - Custo de oportunidade do capital imobilizado
 - Armazenagem, seguro e movimentação
 - Obsolescência, avarias e perdas
@@ -242,7 +242,7 @@ class: compact
 - Multas contratuais e perda de cliente/imagem
 
 .tip[
-O **estoque cíclico médio** equivale a $Q / 2$, gerando custo anual de manutenção igual a $(Q / 2) \cdot H$.
+O **estoque cíclico médio** equivale a $Q / 2$, gerando custo anual de manutenção igual a $(Q / 2) \cdot C_m$.
 ]
 ]
 
@@ -283,7 +283,7 @@ Demanda média semanal de **100 unidades**; custo unitário de compra de **R<spa
 --
 
 .tip[
-**Resolução:** $D = 100\text{ un/sem}$; $C_p = 20{,}00$; $H = 0{,}25 \times 2{,}00 = 0{,}50\text{ por un/sem}$.
+**Resolução:** $D = 100\text{ un/sem}$; $C_p = 20{,}00$; $C_m = 0{,}25 \times 2{,}00 = 0{,}50\text{ por un/sem}$.
 
 $$\text{LEC} = \sqrt{\frac{2 \cdot D \cdot C_p}{H}} = \sqrt{\frac{2 \cdot 100 \cdot 20{,}00}{0{,}50}} = \sqrt{8000} \approx 89{,}4 \approx 90\text{ un.}$$
 ]
@@ -477,10 +477,9 @@ class: compact
 Com base nos dados do **SKU-M40**, calcule e analise:
 
 1. **Lote Econômico de Compras (LEC):** qual o tamanho ótimo de lote ($Q^*$) e quantos pedidos serão feitos por ano?
-2. **Estoque de Segurança ($ES$):** qual a reserva mínima para garantir 95% de nível de serviço?
-3. **Ponto de Pedido ($PP$):** com qual nível de estoque deve-se disparar um novo pedido?
-4. **Indicadores:** considerando estoque médio $\approx \frac{LEC}{2} + ES$, qual é o **Giro de Estoque** anual e a **Cobertura Média** (em dias)?
-5. **Classificação ABC:** se o faturamento anual da empresa com peças é de R<span>$</span> 1.200.000,00, como você classificaria o SKU-M40 e qual política de revisão adotaria?
+2. **Ponto de Pedido ($PP$):** com qual nível de estoque deve-se disparar um novo pedido?
+3. **Indicadores:** considerando estoque médio $\approx \frac{LEC}{2} + ES$, qual é o **Giro de Estoque** anual e a **Cobertura Média** (em dias)?
+4. **Classificação ABC:** se o faturamento anual da empresa com peças é de R<span>$</span> 1.200.000,00, como você classificaria o SKU-M40 e qual política de revisão adotaria?
 
 ---
 
